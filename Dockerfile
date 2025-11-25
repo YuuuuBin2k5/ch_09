@@ -4,3 +4,4 @@ FROM tomcat:10.1-jdk17
 # Bước 3: Copy file .war vào và đổi tên thành ROOT.war
 # Tomcat sẽ tự động giải nén nó khi khởi động
 COPY dist/Tuan3_Buoi2.war /usr/local/tomcat/webapps/ROOT.war
+

@@ -2,6 +2,7 @@ package murach.business;
 
 import java.text.NumberFormat;
 import java.io.Serializable;
+import java.util.ArrayList; // Cần import ArrayList
 
 public class Product implements Serializable {
     private String code;
@@ -36,7 +37,8 @@ public class Product implements Serializable {
         return currency.format(price);
     }
     
-    // --- PHƯƠNG THỨC TĨNH TRUY XUẤT DỮ LIỆU (THAY THẾ ProductIO/ProductDB) ---
+    // --- PHƯƠNG THỨC TĨNH TRUY XUẤT DỮ LIỆU ---
+    
     /**
      * Trả về đối tượng Product dựa trên mã code (hardcode).
      * @param productCode Mã sản phẩm cần tìm.
@@ -51,5 +53,20 @@ public class Product implements Serializable {
             case "jr01" -> new Product("jr01", "Joe Rut - Genuine Wood Grained Finish", 14.95);
             default -> null; 
         };
+    }
+    
+    /**
+     * Trả về toàn bộ danh sách sản phẩm mẫu.
+     * Phương thức này được ProductsServlet gọi.
+     * @return ArrayList<Product>
+     */
+    public static ArrayList<Product> getSampleProducts() {
+        ArrayList<Product> products = new ArrayList<>();
+        // Tái sử dụng getProductByCode để xây dựng danh sách
+        products.add(getProductByCode("8601"));
+        products.add(getProductByCode("pf01"));
+        products.add(getProductByCode("pf02"));
+        products.add(getProductByCode("jr01"));
+        return products;
     }
 }

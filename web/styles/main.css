@@ -16,8 +16,12 @@ Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/css.css to edit this t
 body {
     font-family: Arial, sans-serif;
     font-size: 100%;
+    width: 100%;
+    height: 100vh;
     margin-left: 2em;
     margin-right: 2em;
+    align-content: center;
+    justify-content: center;
     background-color: white;
     color: black;
 }
